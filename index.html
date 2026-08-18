@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>untuk Kamu 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffd6e7, #ff8fba, #ff4f91);
+}
+
+/* =========================
+   SEMUA HALAMAN
+========================= */
+
+.page {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 25px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 1s ease;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   BACKGROUND BUNGA
+========================= */
+
+.flower {
+  position: fixed;
+  bottom: -50px;
+  pointer-events: none;
+  z-index: 1;
+
+  animation: naik 7s linear forwards;
+}
+
+@keyframes naik {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .9;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   HALAMAN 1
+========================= */
+
+#page1 {
+  background:
+    radial-gradient(circle at center,
+      #fff0f6,
+      #ffc6dc 45%,
+      #ff73a8 100%);
+}
+
+.small-flower {
+  font-size: 75px;
+
+  animation:
+    goyang 2s infinite alternate;
+
+  margin-bottom: 20px;
+}
+
+@keyframes goyang {
+  from {
+    transform: rotate(-5deg) scale(.95);
+  }
+
+  to {
+    transform: rotate(5deg) scale(1.08);
+  }
+}
+
+.click-text {
+  color: white;
+
+  font-size: clamp(35px, 8vw, 65px);
+
+  font-weight: bold;
+
+  text-shadow:
+    0 0 10px #ff4384,
+    0 0 25px #ff4384;
+}
+
+.subtext {
+  margin-top: 12px;
+
+  color: white;
+
+  font-size: 17px;
+}
+
+.btn {
+  margin-top: 30px;
+
+  border: none;
+  border-radius: 50px;
+
+  padding: 15px 32px;
+
+  background: white;
+  color: #ed3975;
+
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px rgba(150, 0, 70, .25),
+    0 0 20px rgba(255,255,255,.8);
+
+  animation: pulse 1.5s infinite;
+
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* =========================
+   HALAMAN 2
+========================= */
+
+#page2 {
+  background:
+    linear-gradient(
+      135deg,
+      #ffb6d2,
+      #ff76aa,
+      #ed3b78
+    );
+}
+
+.title {
+  color: white;
+
+  font-size: clamp(28px, 7vw, 58px);
+
+  line-height: 1.35;
+
+  text-shadow:
+    0 0 10px #ffb3cf,
+    0 0 25px #ff286f;
+}
+
+.from {
+  margin-top: 18px;
+
+  color: white;
+
+  font-size: 20px;
+
+  letter-spacing: 2px;
+}
+
+/* =========================
+   HALAMAN 3
+========================= */
+
+#page3 {
+  background:
+    radial-gradient(
+      circle,
+      #ffeaf2,
+      #ffb4d0,
+      #ff659c
+    );
+}
+
+/* BUCKET BUNGA */
+
+.bouquet {
+  position: relative;
+
+  width: 300px;
+  height: 350px;
+
+  animation: bouquetIn 2s ease forwards;
+}
+
+@keyframes bouquetIn {
+  from {
+    opacity: 0;
+    transform: scale(.3) translateY(100px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* bunga */
+
+.flower-big {
+  position: absolute;
+
+  font-size: 75px;
+
+  filter:
+    drop-shadow(0 5px 8px rgba(180,0,70,.2));
+}
+
+.f1 {
+  left: 25px;
+  top: 60px;
+}
+
+.f2 {
+  left: 105px;
+  top: 20px;
+}
+
+.f3 {
+  right: 20px;
+  top: 65px;
+}
+
+.f4 {
+  left: 70px;
+  top: 95px;
+}
+
+.f5 {
+  right: 65px;
+  top: 105px;
+}
+
+/* daun */
+
+.leaf {
+  position: absolute;
+  font-size: 48px;
+}
+
+.l1 {
+  left: 50px;
+  top: 145px;
+  transform: rotate(-25deg);
+}
+
+.l2 {
+  right: 45px;
+  top: 150px;
+  transform: rotate(25deg);
+}
+
+/* kertas bucket */
+
+.wrapper {
+  position: absolute;
+
+  bottom: 5px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 220px;
+  height: 150px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff77a9,
+      #ffb0cc
+    );
+
+  clip-path:
+    polygon(
+      10% 0,
+      90% 0,
+      72% 100%,
+      28% 100%
+    );
+
+  box-shadow:
+    0 10px 25px rgba(160,0,70,.3);
+}
+
+.wrapper::after {
+  content: "LOVE";
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-8deg);
+
+  color: white;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  letter-spacing: 4px;
+}
+
+.bouquet-text {
+  position: absolute;
+
+  bottom: -40px;
+  left: 0;
+  right: 0;
+
+  color: white;
+
+  font-weight: bold;
+
+  text-shadow:
+    0 2px 5px #c72b65;
+}
+
+/* =========================
+   HALAMAN 4
+========================= */
+
+#page4 {
+  background:
+    linear-gradient(
+      135deg,
+      #ffdae8,
+      #ff9fc3,
+      #ff4d8d
+    );
+
+  color: white;
+}
+
+.message-box {
+  width: min(850px, 92%);
+
+  max-height: 80vh;
+
+  padding: 30px;
+
+  background:
+    rgba(255,255,255,.16);
+
+  border:
+    1px solid rgba(255,255,255,.35);
+
+  border-radius: 25px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 35px rgba(150,0,60,.25);
+
+  overflow-y: auto;
+}
+
+.typing {
+  min-height: 250px;
+
+  font-size:
+    clamp(16px, 3.5vw, 21px);
+
+  line-height: 2;
+
+  text-align: left;
+
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+
+  width: 2px;
+  height: 22px;
+
+  background: white;
+
+  margin-left: 3px;
+
+  animation: kedip .7s infinite;
+}
+
+@keyframes kedip {
+  50% {
+    opacity: 0;
+  }
+}
+
+.final-heart {
+  margin-top: 20px;
+
+  font-size: 35px;
+
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-btn {
+  position: fixed;
+
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 200;
+
+  border: none;
+  border-radius: 50px;
+
+  padding: 12px 18px;
+
+  background: white;
+  color: #e91e63;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.25);
+}
+
+.music-btn:disabled {
+  opacity: .6;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+  .bouquet {
+    transform: scale(.8);
+  }
+
+  .bouquet:hover {
+    transform: scale(.85);
+  }
+
+  .message-box {
+    padding: 20px;
+  }
+
+  .typing {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- ==================================================
+     HALAMAN 1
+================================================== -->
+
+<section class="page active" id="page1">
+
+  <div class="small-flower">
+    🌸
+  </div>
+
+  <div class="click-text">
+    klik disini 💌
+  </div>
+
+  <div class="subtext">
+    ada sesuatu untuk kamu...
+  </div>
+
+  <button class="btn" onclick="showPage(2)">
+    💌 klik disini
+  </button>
+
+</section>
+
+
+<!-- ==================================================
+     HALAMAN 2
+================================================== -->
+
+<section class="page" id="page2">
+
+  <div class="title">
+    permohonan maaf<br>
+    untuk istri ku tercintaa
+  </div>
+
+  <div class="from">
+    dari allvin ❤️
+  </div>
+
+  <button class="btn" onclick="showBouquet()">
+    💟 klik tombol ini
+  </button>
+
+</section>
+
+
+<!-- ==================================================
+     HALAMAN 3
+================================================== -->
+
+<section class="page" id="page3">
+
+  <div class="bouquet">
+
+    <div class="flower-big f1">🌹</div>
+    <div class="flower-big f2">🌸</div>
+    <div class="flower-big f3">🌷</div>
+    <div class="flower-big f4">🌺</div>
+    <div class="flower-big f5">🌸</div>
+
+    <div class="leaf l1">🌿</div>
+    <div class="leaf l2">🌿</div>
+
+    <div class="wrapper"></div>
+
+    <div class="bouquet-text">
+      untuk kamu yang selalu aku sayangi 💗
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ==================================================
+     HALAMAN 4
+================================================== -->
+
+<section class="page" id="page4">
+
+  <div class="message-box">
+
+    <div id="typingText" class="typing"></div>
+
+    <span class="cursor"></span>
+
+    <div class="final-heart">
+      💌 💟 ❤️
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ==================================================
+     AUDIO
+================================================== -->
+
+<!--
+  Letakkan file musik yang kamu miliki secara sah
+  dengan nama:
+
+  please-forgive-me.mp3
+-->
+
+<audio id="music" loop>
+  <source src="please-forgive-me.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  🎵 musik
+</button>
+
+
+<script>
+
+/* ==================================================
+   PINDAH HALAMAN
+================================================== */
+
+function showPage(number) {
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page => {
+      page.classList.remove("active");
+    });
+
+  document
+    .getElementById("page" + number)
+    .classList.add("active");
+
+  createFlowers();
+}
+
+
+/* ==================================================
+   BUCKET
+================================================== */
+
+function showBouquet() {
+
+  showPage(3);
+
+  /*
+     Setelah bucket tampil selama 4 detik,
+     masuk ke pesan utama.
+  */
+
+  setTimeout(() => {
+
+    showPage(4);
+
+    startTyping();
+
+  }, 4500);
+}
+
+
+/* ==================================================
+   EFEK BUNGA TERBANG
+================================================== */
+
+const flowers = [
+  "🌸",
+  "🌷",
+  "🌹",
+  "🌺",
+  "🌼",
+  "💮"
+];
+
+function createFlowers() {
+
+  for (let i = 0; i < 10; i++) {
+
+    setTimeout(() => {
+
+      const flower =
+        document.createElement("div");
+
+      flower.className =
+        "flower";
+
+      flower.innerText =
+        flowers[
+          Math.floor(
+            Math.random() * flowers.length
+          )
+        ];
+
+      flower.style.left =
+        Math.random() * 100 + "vw";
+
+      flower.style.fontSize =
+        20 + Math.random() * 30 + "px";
+
+      flower.style.animationDuration =
+        5 + Math.random() * 4 + "s";
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 9000);
+
+    }, i * 200);
+
+  }
+
+}
+
+
+/* ==================================================
+   TEKS YANG DIKETIK
+================================================== */
+
+const message = `aku mau minta maaf...
+
+aku tahu mungkin aku pernah membuat kamu terluka,
+membuat kamu kecewa,
+atau membuat kamu merasa tidak dihargai.
+
+untuk semua kesalahan aku,
+aku benar-benar minta maaf.
+
+tapi asal kamu tahu...
+
+aku selalu menyayangi dan mencintai kamu.
+
+mungkin aku bukan seseorang yang sempurna.
+aku masih punya banyak kekurangan
+dan masih sering melakukan kesalahan.
+
+tapi perasaanku kepada kamu
+selalu tulus.
+
+aku tidak ingin hanya mengatakan "maaf".
+
+aku ingin belajar dari kesalahanku,
+memperbaiki sikapku,
+dan menjadi seseorang yang bisa
+membuat kamu merasa dihargai dan disayangi.
+
+terima kasih karena sudah pernah
+memberikan aku tempat di hatimu.
+
+aku berharap masih ada kesempatan
+untuk memperbaiki semuanya,
+pelan-pelan,
+satu per satu.
+
+aku sayang kamu.
+aku peduli sama kamu.
+dan aku berharap kita bisa
+kembali tersenyum bersama. ❤️
+
+💌 💟 ❤️‍🩹`;
+
+
+let typingStarted = false;
+
+function startTyping() {
+
+  if (typingStarted) return;
+
+  typingStarted = true;
+
+  const element =
+    document.getElementById("typingText");
+
+  let index = 0;
+
+  function type() {
+
+    if (index < message.length) {
+
+      element.textContent +=
+        message.charAt(index);
+
+      index++;
+
+      /*
+        Kecepatan ketikan.
+        Semakin kecil = semakin cepat.
+      */
+
+      setTimeout(type, 55);
+
+    }
+
+  }
+
+  type();
+}
+
+
+/* ==================================================
+   MUSIK
+================================================== */
+
+const music =
+  document.getElementById("music");
+
+const musicBtn =
+  document.getElementById("musicBtn");
+
+function toggleMusic() {
+
+  if (music.paused) {
+
+    music.play();
+
+    musicBtn.innerHTML =
+      "⏸️ pause";
+
+  } else {
+
+    music.pause();
+
+    musicBtn.innerHTML =
+      "🎵 musik";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
